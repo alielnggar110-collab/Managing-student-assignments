@@ -1,0 +1,61 @@
+<div class="fade-up">
+  <div class="mb-8">
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">لوحة التحكم</h1>
+
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    @for (stat of [
+      { icon: 'fa-file-lines', color: 'teal', label: 'الامتحانات', value: examCount() },
+      { icon: 'fa-users', color: 'amber', label: 'الطلاب المسجلين', value: studentCount },
+      { icon: 'fa-user-check', color: 'emerald', label: 'الناجحين', value: passedCount() },
+      { icon: 'fa-chart-bar', color: 'rose', label: 'إجمالي المحاولات', value: resultCount() },
+    ]; track stat.label) {
+      <div class="bg-{{ stat.color }}-50 dark:bg-{{ stat.color }}-950/30 rounded-2xl p-5 card-hover fade-up">
+        <div class="w-11 h-11 bg-{{ stat.color }}-50 dark:bg-{{ stat.color }}-950/30 rounded-xl flex items-center justify-center mb-3">
+          <i class="fa-solid {{ stat.icon }} text-{{ stat.color }}-600 dark:text-{{ stat.color }}-400"></i>
+        </div>
+        <p class="text-3xl font-extrabold text-slate-800 dark:text-white">{{ stat.value }}</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold mt-1">{{ stat.label }}</p>
+      </div>
+    }
+  </div>
+
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-lg font-bold text-slate-800 dark:text-white">الامتحانات المنشأة</h2>
+    <button (click)="goToCreate()" class="bg-teal-600 hover:bg-teal-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-teal-600/20 btn-primary flex items-center gap-2">
+      <i class="fa-solid fa-plus"></i> امتحان جديد
+    </button>
+  </div>
+
+  @if (exams.length === 0) {
+    <app-empty-state icon="fa-folder-open" title="لا توجد امتحانات بعد" subtitle="ابدأ بإنشاء أول امتحان لك" />
+  } @else {
+    <div class="grid gap-4">
+      @for (exam of exams; track exam.id; let i = $index) {
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-teal-50 dark:bg-teal-950/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-file-lines text-teal-600 dark:text-teal-400 text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-800 dark:text-white">{{ exam.name }}</h3>
+                <div class="flex flex-wrap gap-3 mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                  <span><i class="fa-solid fa-list-ol ml-1"></i>{{ exam.questions.length }} سؤال</span>
+                  <span><i class="fa-solid fa-users ml-1"></i>{{ getExamResults(exam.id!) }} محاولة</span>
+              </div>
+            </div>
+            <button (click)="askDelete(exam.id!)" class="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 border border-rose-200 dark:border-rose-800/30 transition-all flex-shrink-0">
+              <i class="fa-solid fa-trash-can"></i> حذف
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <app-confirm-modal [visible]="showDeleteModal" title="حذف الامتحان"
+    message="هل أنت متأكد من حذف هذا الامتحان؟ سيتم حذف جميع النتائج المرتبطة به ولا يمكن التراجع."
+    confirmText="حذف" (confirm)="confirmDelete()" (cancel)="cancelDelete()" />
+</div>

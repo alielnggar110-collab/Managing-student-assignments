@@ -1,0 +1,53 @@
+<div class="fade-up">
+  <div class="mb-8">
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 dark:text-white">الطلاب والدرجات</h1>
+    <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">متابعة أداء الطلاب في جميع الامتحانات</p>
+  </div>
+
+  @if (rows.length === 0) {
+    <app-empty-state icon="fa-user-slash" title="لا توجد بيانات لعرضها" subtitle="أنشئ امتحانات لتظهر هنا بيانات الطلاب" />
+  } @else {
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+              <th class="text-right px-5 py-4 font-bold text-slate-600 dark:text-slate-400">الطالب</th>
+              <th class="text-right px-5 py-4 font-bold text-slate-600 dark:text-slate-400">الامتحان</th>
+              <th class="text-right px-5 py-4 font-bold text-slate-600 dark:text-slate-400">الدرجة</th>
+              <th class="text-right px-5 py-4 font-bold text-slate-600 dark:text-slate-400">الحالة</th>
+              <th class="text-right px-5 py-4 font-bold text-slate-600 dark:text-slate-400">الدخول</th>
+              <th class="text-right px-5 py-4 font-bold text-slate-600 dark:text-slate-400">التاريخ</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+            @for (row of rows; track $index) {
+              <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                <td class="px-5 py-4 font-semibold text-slate-800 dark:text-white">{{ row.studentName }}</td>
+                <td class="px-5 py-4 text-slate-600 dark:text-slate-400">{{ row.examName }}</td>
+                <td class="px-5 py-4 font-bold text-slate-800 dark:text-white">{{ row.entered ? row.score + ' / ' + row.total : '-' }}</td>
+                <td class="px-5 py-4">
+                  @if (row.entered) {
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"
+                      [ngClass]="row.passed ? 'bg-emerald-100 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400' : 'bg-rose-100 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400'">
+                      <i class="fa-solid {{ row.passed ? 'fa-check' : 'fa-xmark' }} text-[10px]"></i>
+                      {{ row.passed ? 'ناجح' : 'ساقط' }}
+                    </span>
+                  } @else { <span class="text-slate-400">-</span> }
+                </td>
+                <td class="px-5 py-4">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold"
+                    [ngClass]="row.entered ? 'bg-teal-100 dark:bg-teal-950/30 text-teal-700 dark:text-teal-400' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'">
+                    <i class="fa-solid {{ row.entered ? 'fa-door-open' : 'fa-door-closed' }} text-[10px]"></i>
+                    {{ row.entered ? 'دخل' : 'لم يدخل' }}
+                  </span>
+                </td>
+                <td class="px-5 py-4 text-slate-500 dark:text-slate-400 text-xs">{{ formatDate(row.submittedAt) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  }
+</div>

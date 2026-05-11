@@ -1,0 +1,115 @@
+{
+  "users": [
+    {
+      "id": "d1",
+      "name": "د. أحمد محمد",
+      "email": "doctor@exam.com",
+      "password": "123456",
+      "role": "doctor"
+    },
+    {
+      "id": "s1",
+      "name": "محمد علي",
+      "email": "mohamed@exam.com",
+      "password": "123456",
+      "role": "student"
+    },
+    {
+      "id": "s2",
+      "name": "سارة أحمد",
+      "email": "sara@exam.com",
+      "password": "123456",
+      "role": "student"
+    },
+    {
+      "id": "s3",
+      "name": "أحمد حسن",
+      "email": "ahmed@exam.com",
+      "password": "123456",
+      "role": "student"
+    },
+    {
+      "name": "علي",
+      "email": "ali@exam.com",
+      "password": "123456",
+      "role": "student",
+      "id": "eIhcFWDlkDo"
+    }
+  ],
+  "exams": [
+    {
+      "name": "MATH",
+      "doctorId": "d1",
+      "doctorName": "د. أحمد محمد",
+      "questions": [
+        {
+          "text": "2+4",
+          "options": [
+            "5",
+            "4",
+            "2",
+            "10"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "createdAt": 1777402154196,
+      "id": "WUCg9N6ahIQ"
+    },
+    {
+      "name": "MATH",
+      "doctorId": "d1",
+      "doctorName": "د. أحمد محمد",
+      "questions": [
+        {
+          "text": "2+4",
+          "options": [
+            "5",
+            "4",
+            "2",
+            "10"
+          ],
+          "correctIndex": 0
+        }
+      ],
+      "createdAt": 1777402383339,
+      "id": "kIoO4wxyT2w"
+    }
+  ],
+  "results": [
+    {
+      "examId": "WUCg9N6ahIQ",
+      "examName": "MATH",
+      "studentId": "s1",
+      "studentName": "محمد علي",
+      "score": 1,
+      "total": 1,
+      "passed": true,
+      "submittedAt": 1777402173612,
+      "id": "YO4GzPnb7wM"
+    },
+    {
+      "examId": "kIoO4wxyT2w",
+      "examName": "MATH",
+      "studentId": "s1",
+      "studentName": "محمد علي",
+      "score": 1,
+      "total": 1,
+      "passed": true,
+      "submittedAt": 1777402408835,
+      "id": "XSFvrmPehcg"
+    },
+    {
+      "examId": "kIoO4wxyT2w",
+      "examName": "MATH",
+      "studentId": "eIhcFWDlkDo",
+      "studentName": "علي",
+      "score": 0,
+      "total": 1,
+      "passed": false,
+      "submittedAt": 1777403020490,
+      "id": "5sYcePv1Q2M"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

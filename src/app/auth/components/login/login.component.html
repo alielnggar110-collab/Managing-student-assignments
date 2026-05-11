@@ -1,0 +1,87 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-800 via-slate-800 to-slate-900 relative overflow-hidden p-4">
+  <!-- فقاعات الخلفية -->
+  <div class="blob1 absolute top-10 left-10 w-72 h-72 bg-teal-500/20 rounded-full blur-3xl"></div>
+  <div class="blob2 absolute bottom-10 right-10 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl"></div>
+  <div class="blob3 absolute top-1/2 left-1/2 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl"></div>
+
+  <!-- البطاقة الرئيسية -->
+  <div class="glass rounded-3xl p-8 sm:p-10 w-full max-w-md relative z-10 scale-in">
+    
+    <!-- العنوان -->
+    <div class="text-center mb-8 fade-up">
+      <h1 class="text-2xl font-extrabold text-white">نظام الامتحانات الذكي</h1>
+      <p class="text-teal-200/60 text-sm mt-1">منصة إدارة الامتحانات والطلاب</p>
+    </div>
+
+    <!-- تبويبات تسجيل / دخول -->
+    <div class="flex bg-white/10 rounded-xl p-1 mb-6 fade-up" style="animation-delay:.1s">
+      <button (click)="tab.set('login')"
+        class="flex-1 py-2.5 rounded-lg text-sm font-bold transition-all"
+        [ngClass]="tab() === 'login' ? 'bg-teal-600 text-white shadow-lg' : 'text-white/60 hover:text-white'">
+        تسجيل الدخول
+      </button>
+      <button (click)="tab.set('register')"
+        class="flex-1 py-2.5 rounded-lg text-sm font-bold transition-all"
+        [ngClass]="tab() !== 'login' ? 'bg-teal-600 text-white shadow-lg' : 'text-white/60 hover:text-white'">
+        حساب جديد
+      </button>
+    </div>
+
+    <!-- اختيار الدور (دكتور / طالب) -->
+    <div class="flex gap-3 mb-6 fade-up" style="animation-delay:.2s">
+      <button (click)="role.set('doctor')"
+        class="flex-1 py-3 rounded-xl text-sm font-bold border-2 transition-all flex items-center justify-center gap-2"
+        [ngClass]="role() === 'doctor' ? 'border-teal-400 bg-teal-500/20 text-teal-200' : 'border-white/15 text-white/50 hover:border-white/30'">
+        <i class="fa-solid fa-user-tie"></i> دكتور
+      </button>
+      <button (click)="role.set('student')"
+        class="flex-1 py-3 rounded-xl text-sm font-bold border-2 transition-all flex items-center justify-center gap-2"
+        [ngClass]="role() === 'student' ? 'border-amber-400 bg-amber-500/20 text-amber-200' : 'border-white/15 text-white/50 hover:border-white/30'">
+        <i class="fa-solid fa-user-graduate"></i> طالب
+      </button>
+    </div>
+
+    <!-- رسالة الخطأ -->
+    @if (errorMsg()) {
+      <div class="bg-red-100 dark:bg-red-950/30 border border-red-400 dark:border-red-800 text-red-700 dark:text-red-400 px-4 py-3 rounded-xl mb-6 text-sm text-center font-semibold">
+        <i class="fa-solid fa-circle-xmark ml-2"></i>{{ errorMsg() }}
+      </div>
+    }
+
+    <!-- الفورم -->
+    <form (ngSubmit)="submit()" class="space-y-4 fade-up" style="animation-delay:.3s">
+      
+      @if (tab() !== 'login') {
+        <div>
+          <label class="block text-white/70 text-sm font-semibold mb-1.5">الاسم الكامل</label>
+          <input [(ngModel)]="name" name="name" type="text" placeholder="أدخل اسمك الكامل"
+            class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-400/20 transition-all">
+        </div>
+      }
+
+      <div>
+        <label class="block text-white/70 text-sm font-semibold mb-1.5">البريد الإلكتروني</label>
+        <input [(ngModel)]="email" name="email" type="email" placeholder="example@mail.com" dir="ltr"
+          class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-400/20 transition-all text-right">
+      </div>
+
+      <div>
+        <label class="block text-white/70 text-sm font-semibold mb-1.5">كلمة المرور</label>
+        <input [(ngModel)]="password" name="password" type="password" placeholder="أدخل كلمة المرور"
+          class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 text-white placeholder-white/30 text-sm focus:outline-none focus:border-teal-400 focus:ring-2 focus:ring-teal-400/20 transition-all">
+      </div>
+
+      <button type="submit"
+        class="w-full bg-teal-600 hover:bg-teal-500 text-white py-3.5 rounded-xl font-bold text-sm shadow-lg shadow-teal-600/30 transition-all btn-primary">
+        {{ tab() === 'login' ? 'تسجيل الدخول' : 'إنشاء حساب ' + (role() === 'doctor' ? 'دكتور' : 'طالب') }}
+      </button>
+    </form>
+
+    <!-- بيانات تجريبية -->
+    <div class="mt-6 p-3 rounded-xl bg-white/5 border border-white/10 fade-up" style="animation-delay:.4s">
+      <p class="text-white/40 text-xs font-semibold mb-1"><i class="fa-solid fa-circle-info ml-1"></i>حسابات تجريبية:</p>
+      <p class="text-white/50 text-xs" dir="ltr">Doctor: doctor&#64;exam.com / 123456</p>
+      <p class="text-white/50 text-xs" dir="ltr">Student: mohamed&#64;exam.com / 123456</p>
+    </div>
+  </div>
+</div>
